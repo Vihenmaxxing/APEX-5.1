@@ -8,8 +8,6 @@
    APEX v5.1 | Command Centre
   </title>
   <link href="style.css" rel="stylesheet"/>
-  <link href="stadium.css" rel="stylesheet"/>
-  <link href="monaco.css" rel="stylesheet"/>
   <link href="mobile.css" rel="stylesheet"/>
   <link rel="manifest" href="manifest.webmanifest"/>
   <link rel="apple-touch-icon" href="icons/apex-180.png"/>
@@ -140,35 +138,7 @@
       <span class="module-copy"><strong>PROGRESSION</strong><small>Level, XP and transaction history</small></span>
       <span aria-hidden="true" class="module-arrow">↗</span>
      </button>
-     <button class="module-button module-stadium" data-open-page="stadium" type="button">
-      <span aria-hidden="true" id="stadiumHomeCard"></span>
-      <span class="module-copy"><strong>EMIRATES</strong><small>Interactive stadium, stand by stand</small></span>
-      <span aria-hidden="true" class="module-arrow">↗</span>
-     </button>
-     <button class="module-button module-monaco" data-open-page="monaco" type="button">
-      <span aria-hidden="true" class="module-icon">◠</span>
-      <span class="module-copy"><strong>MONACO</strong><small>3D circuit and elevation profile</small></span>
-      <span aria-hidden="true" class="module-arrow">↗</span>
-     </button>
     </div>
-    <section aria-label="Car viewer" class="card garage-card">
-     <div class="garage-top">
-      <div>
-       <h3>APEX GARAGE</h3>
-       <p class="garage-sub" id="garageAngle">DRAG TO ROTATE · SCROLL TO ZOOM</p>
-      </div>
-      <div class="garage-tools">
-       <button class="secondary on" id="garageSpin" type="button">AUTO-SPIN</button>
-       <button class="secondary" id="garageBlueprint" type="button">BLUEPRINT</button>
-      </div>
-     </div>
-     <div class="garage-stage">
-      <canvas id="garageCanvas"></canvas>
-     </div>
-     <div class="garage-views" id="garageViews"></div>
-     <div class="garage-parts" id="garageParts"></div>
-     <p class="garage-caption" id="garageCaption">Drag the car to look all the way around it.</p>
-    </section>
    </section>
    <section class="page-view" data-page-section="tasks" id="tasksPage">
     <button class="home-return" data-go-home type="button">← HOME</button>
@@ -292,22 +262,6 @@
      </div>
     </div>
    </section>
-   <section class="page-view" data-page-section="monaco" id="monacoPage">
-    <button class="home-return" data-go-home type="button">← HOME</button>
-    <div class="page-heading">
-     <h2>MONACO GRAND PRIX</h2>
-     <p class="subtitle">The Circuit de Monaco in three dimensions. Every height is measured from the lowest point on the lap.</p>
-    </div>
-    <div id="monacoRoot"></div>
-   </section>
-   <section class="page-view" data-page-section="stadium" id="stadiumPage">
-    <button class="home-return" data-go-home type="button">← HOME</button>
-    <div class="page-heading">
-     <h2>EMIRATES STADIUM</h2>
-     <p class="subtitle">Four stands and a pitch. Select any section to read about it.</p>
-    </div>
-    <div id="stadiumRoot"></div>
-   </section>
    <section class="page-view" data-page-section="progression" id="progressionPage">
     <button class="home-return" data-go-home type="button">← HOME</button>
     <div class="page-heading">
@@ -429,7 +383,7 @@
         <option value="English Literature">
          English Literature
         </option>
-         <option value="Hindi">
+        <option value="Hindi">
          Hindi
         </option>
         <option value="AI">
@@ -608,8 +562,6 @@
   <script src="quotes.js"></script>
   <script src="script.js"></script>
   <script src="xp.js"></script>
-  <script src="stadium.js"></script>
-  <script src="monaco.js"></script>
   <script src="platform.js"></script>
   <script>
    /* APEX PAGE NAVIGATION — home cards open modules; modules return only to Home */
@@ -624,15 +576,8 @@
     if (name === 'study') { if (typeof renderAnalytics === 'function') renderAnalytics(); if (typeof syncWheels === 'function') syncWheels(); }
     if (name === 'habits' && typeof renderHabits === 'function') renderHabits();
     if (name === 'calendar' && typeof renderCalendar === 'function') renderCalendar();
-    if (name === 'home') { try { carNeedsDraw = true; } catch (e) {} }
     if (name === 'fitness' && typeof renderFitness === 'function') renderFitness();
     if (name === 'progression' && typeof renderXPPage === 'function') renderXPPage();
-    if (name === 'stadium' && typeof renderStadium === 'function') renderStadium();
-    /* Monaco holds a WebGL context and an animation loop. It is built on
-       open and torn down on leave, so it costs nothing while the user is
-       anywhere else in APEX. */
-    if (name === 'monaco') { if (typeof renderMonaco === 'function') renderMonaco(); }
-    else if (typeof monacoTeardown === 'function') monacoTeardown();
     window.scrollTo({top:0,behavior:'auto'});
   }
   window.apexOpenPage = openPage;

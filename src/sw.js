@@ -15,16 +15,14 @@
    valid, empty data.
    ========================================== */
 
-const APEX_BUILD = "apex-5.1.0";
+const APEX_BUILD = "apex-5.1.1";
 const SHELL = `${APEX_BUILD}-shell`;
 
 const SHELL_FILES = [
   "./", "./index.html",
   "./core.js", "./quotes.js", "./script.js", "./xp.js",
-  "./stadium.js", "./monaco.js", "./platform.js",
-  "./style.css", "./stadium.css", "./monaco.css", "./mobile.css",
-  "./data/monaco-circuit.json",
-  "./vendor/three.module.min.js",
+  "./platform.js",
+  "./style.css", "./mobile.css",
   "./manifest.webmanifest",
   "./icons/apex-192.png", "./icons/apex-512.png", "./icons/apex-180.png"
 ];

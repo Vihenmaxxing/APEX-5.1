@@ -307,6 +307,12 @@ async function apexImportBackup(file, mode = "replace"){
 
 /* Study records live in IndexedDB. "merge" adds what is not already there. */
 function apexRestoreStudyRecords(records, mode = "replace"){
+  /* Subject corrections applied to every imported record. */
+  const SUBJECT_FIX = { marathi: "Hindi" };
+  records = records.map(r => {
+    const fixed = SUBJECT_FIX[String(r.subject || "").trim().toLowerCase()];
+    return fixed ? { ...r, subject: fixed } : r;
+  });
   return ApexStore.openDB().then(db => new Promise((resolve, reject) => {
     const tx = db.transaction("studyRecords", "readwrite");
     const store = tx.objectStore("studyRecords");

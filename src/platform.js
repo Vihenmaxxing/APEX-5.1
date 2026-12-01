@@ -85,7 +85,7 @@ const APEX_MERGEABLE = {
 };
 
 const APEX_SCHEMA_VERSION = 2;
-const APEX_APP_VERSION = "5.2";
+const APEX_APP_VERSION = "5.3";
 
 /* ============================================================
    BUILDING A BACKUP

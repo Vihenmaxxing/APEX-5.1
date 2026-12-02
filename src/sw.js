@@ -22,7 +22,7 @@
    cannot be satisfied it fails loudly.
    ========================================== */
 
-const APEX_BUILD = "apex-5.3.0";
+const APEX_BUILD = "apex-5.4.0";
 const SHELL = `${APEX_BUILD}-shell`;
 const NATIVE_WINDOW = /(^|\.)tauri\.localhost$/.test(self.location.hostname);
 

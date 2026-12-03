@@ -121,7 +121,7 @@ function apexStudyRecordOk(r){
 }
 
 const APEX_SCHEMA_VERSION = 2;
-const APEX_APP_VERSION = "5.4";
+const APEX_APP_VERSION = "5.5";
 
 /* ============================================================
    BUILDING A BACKUP
